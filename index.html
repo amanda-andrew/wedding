@@ -8,7 +8,7 @@
   <title>Amanda &amp; Andrew | Wedding</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -186,18 +186,11 @@
     #siteContent .favorite-category-title { color: var(--hot-pink); }
 
 
-    /* Elegant, light calligraphy for the envelope and couple's names. */
-    #shoreEnter { font-family: "Allura", cursive; font-style: normal; font-weight: 400; font-size: clamp(3.8rem, 9vw, 6rem); letter-spacing: 0; text-shadow: 0 1px 0 rgba(255,255,255,.65); }
-    #siteContent .save-date .names { font-family: "Allura", cursive !important; font-weight: 400; font-size: clamp(5rem, 14vw, 10rem); letter-spacing: 0; -webkit-text-stroke: 0; }
     /* Give page and subsection titles a little more presence. */
     #siteContent .section-title,
     #siteContent .detail-card h3,
     #siteContent .accommodation-card h3,
     #siteContent .favorite-category-title { font-weight: 700; }
-    /* There is one gallery link, so center it rather than leaving it in the first grid column. */
-    #gallery .gallery-choices { grid-template-columns: minmax(0, 520px); justify-content: center; }
-    #gallery .gallery-choice { width: 100%; }
-
   
     /* Clear, larger bold serif headings throughout the wedding site. */
     #siteContent .section-title,
@@ -419,11 +412,11 @@
               <div class="form-group"><label for="guestName">Your name</label><input id="guestName" name="name" autocomplete="name" required maxlength="120" placeholder="Full name"></div>
               <div class="form-group"><label for="guestEmail">Your email</label><input id="guestEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div>
               <div class="form-group"><label for="attendance">Will you be attending?</label><select id="attendance" name="attendance" required><option value="">Please select</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select></div>
-              <div class="form-group"><label for="guestCount">Number of guests in your party</label><input id="guestCount" name="guests" type="number" min="1" max="10" value="1" required></div>
+              <p class="rsvp-subtitle" style="margin: 0; text-align: left;">Please submit one RSVP per invitation. If you are responding for both yourself and your guest, include both names below.</p>
+              <div class="form-group"><label for="additionalGuestName">Additional guest name (if applicable)</label><input id="additionalGuestName" name="additional_guest_name" autocomplete="off" maxlength="120" placeholder="Full name"></div>
               <div class="form-group"><label for="requests">Dietary needs or a note (optional)</label><textarea id="requests" name="requests" rows="3" maxlength="1000" placeholder="Let us know how we can help"></textarea></div>
               <button class="cta-button" type="submit">Submit RSVP</button>
             </div>
-            <p class="form-note">Your RSVP will be sent over HTTPS through our form service and emailed to us. Please don’t include sensitive information in the note field.</p>
             <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
@@ -513,7 +506,6 @@
           if (!response.ok || result.success === false) throw new Error("RSVP submission failed");
           formStatus.textContent = "Thank you, " + document.getElementById("guestName").value.trim() + "! Your RSVP has been submitted. We’ll be in touch if we have any questions.";
           rsvpForm.reset();
-          document.getElementById("guestCount").value = "1";
         } catch (error) {
           formStatus.textContent = "Sorry, we couldn’t confirm that your RSVP was sent. Please try again in a moment or contact Amanda and Andrew directly.";
         } finally {
