@@ -8,7 +8,7 @@
   <title>Registry | Amanda &amp; Andrew</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root{color-scheme:light;--ink:#f8f8ef;--green:#244b3c;--muted:rgba(36,75,60,.78);--pink:#e98eae;--pink-deep:#c94f80;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
     *{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--ink);color:var(--green);font-family:var(--sans);line-height:1.6}
@@ -39,19 +39,67 @@
     footer{padding:30px 20px;text-align:center;background:#e5f0e5;color:var(--muted);font-size:.78rem}
     @media(max-width:620px){.navbar{justify-content:space-around;gap:5px;padding:15px 6px}.navbar a{font-size:.58rem;letter-spacing:.06em}.gift-card{grid-template-columns:1fr}.gift-art{min-height:170px}}
   
-    /* Match the wedding site's free calligraphy heading font. */
+    
+    /* Registry typography stays classic and readable. */
     .registry-hero h1,
     .section-title,
     .gift-copy h3,
     .password-card h1 {
-      font-family: "Monsieur La Doulaise", cursive;
-      font-weight: 400;
+      font-family: var(--serif);
+      font-weight: 500;
       letter-spacing: 0;
     }
-    .registry-hero h1 { font-size: clamp(4.2rem, 10vw, 7rem); line-height: 1.2; }
-    .section-title { font-size: clamp(3.4rem, 7vw, 5rem); line-height: 1.2; }
-    .gift-copy h3 { font-size: clamp(2.5rem, 5vw, 3.3rem); line-height: 1.2; }
-    .password-card h1 { font-size: clamp(3.4rem, 8vw, 5rem); line-height: 1.2; }
+    .registry-hero h1 { font-size: clamp(3.4rem, 8vw, 5.8rem); line-height: 1.05; }
+    .section-title { font-size: clamp(2.5rem, 5vw, 3.8rem); line-height: 1.12; }
+    .gift-copy h3 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.12; }
+    .password-card h1 { font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1.1; }
+
+    .augusta-gallery {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding: 0 22px 58px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+    }
+    .augusta-photo {
+      margin: 0;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e9b0c4;
+      box-shadow: 0 12px 30px rgba(36,75,60,.09);
+    }
+    .augusta-photo img {
+      display: block;
+      width: 100%;
+      height: clamp(210px, 28vw, 330px);
+      object-fit: cover;
+    }
+    .augusta-photo figcaption {
+      padding: 12px 15px 14px;
+      color: var(--muted);
+      font: italic 1rem/1.45 var(--serif);
+      text-align: center;
+    }
+    .photo-credit {
+      grid-column: 1 / -1;
+      margin: -6px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .62rem;
+      line-height: 1.5;
+    }
+    .photo-credit a { color: inherit; }
+    .registry-hero .intro { max-width: 680px; }
+    .gift-art { overflow: hidden; min-height: 220px; }
+    .gift-art img { display:block; width:100%; height:100%; min-height:220px; object-fit:cover; }
+    .gift-copy .button { cursor: default; }
+    @media(max-width:620px) {
+      .augusta-gallery { grid-template-columns: 1fr; padding-bottom: 42px; }
+      .augusta-photo img { height: 230px; }
+      .photo-credit { grid-column: auto; }
+    }
+  
   </style>
 </head>
 <body>
@@ -71,21 +119,35 @@
     <header class="registry-hero">
       <p class="eyebrow">Amanda &amp; Andrew</p>
       <h1>Our Registry</h1>
-      <p class="intro">Your presence is the greatest gift. For those who have asked, we’ve put together a few things we’d love as we start this next chapter together.</p>
+      <p class="intro">Your presence is the greatest gift. But if anyone feels compelled to help Andrew pursue a lifelong dream, well… we thought we’d give this its own page.</p>
     </header>
+    <section class="augusta-gallery" aria-label="A few views of Augusta National">
+      <figure class="augusta-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Augusta_National_(17232172086).jpg" alt="A view of Augusta National Golf Club during the Masters" loading="lazy">
+        <figcaption>Andrew has already mentally picked out his Sunday outfit.</figcaption>
+      </figure>
+      <figure class="augusta-photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Augusta_National_Golf_Club,_Hole_10_(Camellia)_-_cropped.jpg" alt="The tenth hole, Camellia, at Augusta National" loading="lazy">
+        <figcaption>Just casually adding this to the family vacation list.</figcaption>
+      </figure>
+      <p class="photo-credit">
+        Photos: <a href="https://commons.wikimedia.org/wiki/File:Augusta_National_(17232172086).jpg" target="_blank" rel="noopener noreferrer">Ryan Schreiber</a> (CC BY 2.0) and
+        <a href="https://commons.wikimedia.org/wiki/File:Augusta_National_Golf_Club,_Hole_10_(Camellia)_-_cropped.jpg" target="_blank" rel="noopener noreferrer">Mbrooks</a> (public domain).
+      </p>
+    </section>
     <main>
       <div class="registry-inner">
         <h2 class="section-title">A Few Things We Love</h2>
         <article class="gift-card">
-          <div class="gift-art" aria-hidden="true">⛳</div>
+          <div class="gift-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Augusta_National_Golf_Club,_Hole_10_(Camellia)_-_cropped.jpg" alt="Augusta National golf course, hole 10" loading="lazy"></div>
           <div class="gift-copy">
             <p class="eyebrow">A little something for Andrew</p>
             <h3>Master's Tickets (Golf)</h3>
-            <p>A dream day at Augusta. Consider this our first registry placeholder while we get the real list together.</p>
-            <span class="button" aria-label="Sample registry item, no purchase link">Registry preview</span>
+            <p>A dream day at Augusta National. Green jacket not included. Neither are actual tickets. This is, for now, a highly aspirational placeholder.</p>
+            <span class="button" aria-label="Sample registry item, no purchase link">Dream on, Andrew</span>
           </div>
         </article>
-        <p class="preview-note">This is a sample listing for layout preview and will be replaced before the registry is shared.</p>
+        <p class="preview-note">This is a joke placeholder for layout preview. No one is being asked to buy anything (unless you happen to know the chairman).</p>
       </div>
     </main>
     <footer><p>With love and excitement</p><p>&copy; 2027 Amanda &amp; Andrew</p><p><a href="index.html">Back to the wedding website</a></p></footer>
