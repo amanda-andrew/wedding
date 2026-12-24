@@ -8,7 +8,7 @@
   <title>Registry | Amanda &amp; Andrew</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root{color-scheme:light;--ink:#f8f8ef;--green:#244b3c;--muted:rgba(36,75,60,.78);--pink:#e98eae;--pink-deep:#c94f80;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
     *{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--ink);color:var(--green);font-family:var(--sans);line-height:1.6}
@@ -38,6 +38,20 @@
     .preview-note{margin:32px auto 0;text-align:center;color:var(--muted);font-size:.72rem;letter-spacing:.04em}
     footer{padding:30px 20px;text-align:center;background:#e5f0e5;color:var(--muted);font-size:.78rem}
     @media(max-width:620px){.navbar{justify-content:space-around;gap:5px;padding:15px 6px}.navbar a{font-size:.58rem;letter-spacing:.06em}.gift-card{grid-template-columns:1fr}.gift-art{min-height:170px}}
+  
+    /* Match the wedding site's free calligraphy heading font. */
+    .registry-hero h1,
+    .section-title,
+    .gift-copy h3,
+    .password-card h1 {
+      font-family: "Monsieur La Doulaise", cursive;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    .registry-hero h1 { font-size: clamp(4.2rem, 10vw, 7rem); line-height: 1.2; }
+    .section-title { font-size: clamp(3.4rem, 7vw, 5rem); line-height: 1.2; }
+    .gift-copy h3 { font-size: clamp(2.5rem, 5vw, 3.3rem); line-height: 1.2; }
+    .password-card h1 { font-size: clamp(3.4rem, 8vw, 5rem); line-height: 1.2; }
   </style>
 </head>
 <body>
