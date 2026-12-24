@@ -243,7 +243,19 @@
       letter-spacing: 0;
     }
     #shoreEnter { font-size: clamp(4rem, 10vw, 6.4rem); line-height: 1.15; }
-    #siteContent .save-date .names { font-size: clamp(5rem, 12vw, 8.5rem); line-height: 1.1; }
+    #siteContent .save-date .names {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: .22em;
+      white-space: nowrap;
+      font-size: clamp(3.2rem, 9vw, 7.6rem);
+      line-height: 1.1;
+    }
+    #siteContent .save-date .names span { display: inline; }
+    #siteContent .save-date .eyebrow { font-size: clamp(1.2rem, 2.3vw, 1.55rem); }
+    #siteContent .save-date .date { font-size: clamp(1.25rem, 2.5vw, 1.65rem); }
+    #siteContent .save-date .invitation { font-size: clamp(1.65rem, 3.2vw, 2.2rem); }
     #siteContent .section-title { font-size: clamp(3.6rem, 7vw, 5.2rem) !important; line-height: 1.2; }
     #siteContent .favorite-category-title { font-size: clamp(2.8rem, 5vw, 3.8rem) !important; line-height: 1.2; }
     #siteContent .detail-card h3,
