@@ -270,6 +270,20 @@
       font-size: clamp(3.2rem, 6.8vw, 4.9rem) !important;
       line-height: 1.08;
     }
+
+    /* Keep the couple's faces clear by moving the hero copy into the lower part of the photo. */
+    #siteContent .save-date {
+      justify-content: flex-end;
+      padding-top: 60px;
+      padding-bottom: clamp(130px, 18vh, 180px);
+      background-position: center 38%;
+    }
+    /* Let the venue name support the date rather than compete with it. */
+    #siteContent .save-date .venue {
+      font-size: clamp(1.05rem, 2vw, 1.35rem) !important;
+      letter-spacing: .1em;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
